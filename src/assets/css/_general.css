@@ -2410,6 +2410,18 @@ button.hover\:border-primary-1:hover {
     justify-content: center;
 }
 
+/* Where the CTA photograph is the point rather than decoration, give the
+   media column more height. The text column is centred, so it simply gains
+   breathing room; the grid split, the copy and all three buttons are
+   untouched - widening the media column instead would squeeze the buttons
+   onto a third line.
+
+   Scoped: .sd2-cta is shared by nine service pages, which keep the flat
+   320px media box. Only a page opting in with .sd2-cta-feature changes. */
+.sd2-cta-feature .sd2-cta-media {
+    min-height: 480px;
+}
+
 /* Below 1024 this used to drop straight to one column, so an iPad in
    portrait - which has the width to spare - stacked the photo full-width
    above the text instead of running them side by side. Only true phone
@@ -2450,6 +2462,12 @@ button.hover\:border-primary-1:hover {
 
     .sd2-cta-media {
         min-height: 220px;
+    }
+
+    /* stacked on a phone, so the photo gets its own height rather than
+       sharing a row - 220px of a portrait shot is a sliver */
+    .sd2-cta-feature .sd2-cta-media {
+        min-height: 320px;
     }
 
     .sd2-cta-body {
@@ -4401,6 +4419,35 @@ html:has(.mobile-drawer.is-open) .book-dock {
 /* ==========================================================================
    Blog: listing grid, article body, pull-quote, "more from the practice" rail
    ========================================================================== */
+
+/* ---- Post banner ----
+   The posts reuse .svc-banner from the service pages, which is a flat 320px
+   box. On a 1380px container that is a 4.3:1 letterbox, while these photos
+   run from 0.68:1 (a portrait) to 1.64:1 - so `cover` kept a thin band
+   through the middle and discarded the rest: only 16% of the injectables
+   portrait survived, at a 2x upscale, with the subject's eyes cut off.
+
+   The listing cards already avoid this with a moderate 4/3, so the banner
+   follows the same instinct: widescreen rather than letterbox. Applied from
+   lg: up, because the measured crops at tablet and mobile are already fine
+   (52-97% of each photo visible) and a ratio there would make them shorter,
+   not better.
+
+   Scoped to .svc-banner-post. services.html uses bare .svc-banner and is
+   deliberately left untouched. */
+@media (min-width: 1024px) {
+    .svc-banner-post {
+        /* width must be definite, or min-height back-drives it through the
+           ratio: at a 1024px container that produced a 360x3 = 1080px box
+           overflowing its own gutters. Pinned, the ratio resolves from the
+           width and min-height only ever makes the box taller. */
+        width: 100%;
+        aspect-ratio: 3 / 1;
+        min-height: 360px;
+        max-height: 520px;
+    }
+}
+
 .blog-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
