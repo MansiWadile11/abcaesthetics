@@ -3040,6 +3040,108 @@ button.hover\:border-primary-1:hover {
     transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.31, 1);
 }
 
+/* ---- Official CMA procedure marks ----
+   A trademarked wordmark is not a photograph. The card media slot crops to
+   16/10 with object-fit: cover, which would slice a 7:1 logo in half, so a
+   card showing an official mark contains it whole and in proportion. */
+.svc-item-media.svc-item-media-logo img {
+    /* two later responsive rules re-assert object-fit: cover on
+       .svc-item-media img, so this needs the extra class to win */
+    object-fit: contain;
+    padding: 20px 24px;
+}
+
+/* Treatment cards carry no links anywhere else on the site; the Clitoxin card
+   must lead to its own page, so it borrows the blog card's "read more" look. */
+.svc-item-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-reference-green);
+}
+
+.svc-item-link i { transition: transform 0.3s ease; }
+.svc-item:hover .svc-item-link i { transform: translateX(3px); }
+
+/* The marks shown together in the credentials block, at a consistent optical
+   size. Nothing is cropped, recoloured, redrawn or stretched: width and height
+   stay auto, so each keeps its own proportions inside the box. */
+.svc-cma-logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: clamp(26px, 4vw, 52px);
+}
+
+.svc-cma-logos img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-height: 58px;
+    max-width: 190px;
+}
+
+/* Stacked variant: the three marks one above another beside the credentials
+   copy. A single shared max-width makes them read as one consistent set while
+   height stays auto, so each keeps its own aspect ratio - the O-Shot lockup is
+   simply taller than the two single-line wordmarks, as it should be. */
+.svc-cma-logos-stack {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(22px, 2.6vw, 34px);
+}
+
+.svc-cma-logos-stack img {
+    max-height: none;
+    max-width: 200px;
+}
+
+/* Equal-height slots. The marks are 73px, 39px and 27px tall at this width,
+   so an equal gap BETWEEN them reads as unequal spacing; an equal slot with
+   the mark centred gives a constant centre-to-centre rhythm instead. */
+.svc-cma-logos-stack li {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+}
+
+.svc-cma-logos-stack {
+    gap: 16px;
+}
+
+/* A quiet panel that gives a wordmark somewhere to sit when it is the only
+   visual in a column. Padding scales with the viewport; the mark itself is
+   never cropped or stretched. */
+.svc-logo-panel {
+    background: var(--color-reference-feature);
+    border-radius: 24px;
+    padding: clamp(30px, 4vw, 48px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.svc-logo-panel img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 260px;
+}
+
+@media (max-width: 767px) {
+    /* side by side would squeeze each mark below its legible size on a phone */
+    .svc-cma-logos-stack {
+        gap: 24px;
+    }
+
+    .svc-logo-panel {
+        border-radius: 20px;
+    }
+}
+
 .svc-item:hover .svc-item-media img { transform: scale(1.06); }
 
 .svc-ba-frame img,

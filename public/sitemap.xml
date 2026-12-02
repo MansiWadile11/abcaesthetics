@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  The 26 canonical public URLs, in the same trailing-slash form as the
+  The 27 canonical public URLs, in the same trailing-slash form as the
   rel=canonical on each page.
 
   The host below is the production default. Builds resolve it from the same
@@ -46,6 +46,7 @@
   <url><loc>https://abcaestheticsllc.com/womens-wellness/</loc><lastmod>2026-11-13</lastmod></url>
   <url><loc>https://abcaestheticsllc.com/mens-wellness/</loc><lastmod>2026-11-13</lastmod></url>
   <url><loc>https://abcaestheticsllc.com/sexual-wellness/</loc><lastmod>2026-11-13</lastmod></url>
+  <url><loc>https://abcaestheticsllc.com/clitoxin/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://abcaestheticsllc.com/wellness-products/</loc><lastmod>2026-11-13</lastmod></url>
 
   <!-- Legal -->
